@@ -1104,8 +1104,10 @@
     const file = e.target.files[0];
     if (!file) return;
     try {
-      const { added, skipped } = await Store.importJson(await file.text());
-      $('dataMsg').textContent = `Imported ${added} miss${added === 1 ? '' : 'es'}${
+      const { added, skipped, outcomesAdded } = await Store.importJson(await file.text());
+      const misses = `${added} miss${added === 1 ? '' : 'es'}`;
+      const results = `${outcomesAdded} result${outcomesAdded === 1 ? '' : 's'}`;
+      $('dataMsg').textContent = `Imported ${misses} and ${results}${
         skipped ? `, skipped ${skipped} already present` : ''
       }.`;
       await load();
